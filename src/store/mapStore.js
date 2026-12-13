@@ -54,9 +54,17 @@ export const useMapStore = create((set, get) => ({
       return state;
     }
     console.log("Creating province!")
+    const requiredHeaders = ['r', 'g', 'b', 'color', 'name'];
+    const headers = [...state.headers];
+    requiredHeaders.forEach((header) => {
+      if (!headers.includes(header)) headers.push(header);
+    });
+
     return ({
     provinceData: {...state.provinceData,
-      [colorKey(r,g,b)]: {key: colorKey(r, g, b), r: r, g: g, b: b, color: rgbToHex(r, g, b)}}
+      [colorKey(r,g,b)]: {key: colorKey(r, g, b), r: r, g: g, b: b, color: rgbToHex(r, g, b), name: ''}
+    },
+    headers
     })
   }),
 

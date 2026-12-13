@@ -5,6 +5,7 @@ import ColorDisplay from "./ColorDisplay";
 export default function DataPanel() {
     const { selectedProvince, provinceData, setProvinceData, headers, createProvince, updateData, centroids, setPortActive } = useMapStore()
     const [selectedAttributes, setSelectedAttributes] = useState([]);
+    const [shouldFocusName, setShouldFocusName] = useState(false);
 
     if (headers.length < 1) return (
         <p>No Province Data, import a CSV</p>
@@ -48,6 +49,10 @@ export default function DataPanel() {
     const handleCopyProvince = () => copyAttribute('province');
     const handleCopyArea = () => copyAttribute('area');
     const handleCopyRegion = () => copyAttribute('region');
+    const handleCreateProvince = () => {
+        setShouldFocusName(true);
+        createProvince(r, g, b);
+    };
 
 
     return (
@@ -61,7 +66,7 @@ export default function DataPanel() {
 
             <div className='scrollable-box'>
                 { !isRegistered ? (
-                    <button onClick={()=>createProvince(r, g, b)}>Create Province</button>
+                    <button onClick={handleCreateProvince}>Create Province</button>
                 ) : (
                     <table className="province-data-table">
                         <tbody>
@@ -81,6 +86,7 @@ export default function DataPanel() {
                                             className='input-attribute'
                                             value={data[header] ?? ''}
                                             onChange={e => updateData(key, header, e.target.value)}
+                                            autoFocus={shouldFocusName && header === 'name'}
                                         />
                                     </td>
                                 </tr>
