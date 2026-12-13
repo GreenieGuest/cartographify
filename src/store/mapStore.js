@@ -4,6 +4,10 @@ function colorKey(r, g, b) {
   return `${r},${g},${b}`;
 }
 
+function rgbToHex(r, g, b) {
+  return "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+
 function hexToRGB(code) { // allows both # and no-#
   let c = code.replace(/^#/, "");
   if (c.length == 3) {
@@ -52,7 +56,7 @@ export const useMapStore = create((set, get) => ({
     console.log("Creating province!")
     return ({
     provinceData: {...state.provinceData,
-      [colorKey(r,g,b)]: {key: colorKey(r, g, b)}}
+      [colorKey(r,g,b)]: {key: colorKey(r, g, b), r: r, g: g, b: b, color: rgbToHex(r, g, b)}}
     })
   }),
 
